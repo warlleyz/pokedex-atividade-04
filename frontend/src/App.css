@@ -1,0 +1,1037 @@
+#root {
+  width: 100%;
+  min-height: 100dvh;
+}
+
+/* Ambiente */
+
+.pd-environment {
+  width: 100%;
+  min-height: 100dvh;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(6px, 1vw, 14px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 50%,
+      var(--page-glow),
+      transparent 75%),
+    var(--page-bg);
+}
+
+/* Carcaça principal */
+
+.pd-device {
+  position: relative;
+  width: min(100%, 1600px);
+  height: min(100%, 950px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(9px, 1.2vh, 15px);
+  padding: clamp(13px, 1.5vw, 24px);
+  border: 3px solid var(--device-edge);
+  border-radius: 32px 32px 46px 46px;
+  background:
+    linear-gradient(145deg,
+      rgba(255, 255, 255, 0.16),
+      transparent 32%),
+    linear-gradient(155deg,
+      var(--device-top),
+      var(--device-bottom));
+  box-shadow:
+    0 25px 65px rgba(0, 0, 0, 0.32),
+    inset 0 3px 2px rgba(255, 255, 255, 0.32),
+    inset 0 -9px 18px rgba(50, 0, 10, 0.22);
+}
+
+.pd-device::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 25px 25px 39px 39px;
+  pointer-events: none;
+}
+
+/* Parte superior da carcaça */
+
+.pd-hardware-header {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  min-height: 56px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 15px;
+  padding-inline: 7px;
+}
+
+.pd-hardware-lights {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pd-light-main {
+  width: 49px;
+  height: 49px;
+  flex: 0 0 auto;
+  border: 5px solid #e8f8ff;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 25%,
+      #fff,
+      #9ceaff 26%,
+      #237bd3 82%);
+  box-shadow:
+    0 0 17px rgba(85, 218, 255, 0.6),
+    inset 0 2px 5px rgba(255, 255, 255, 0.5);
+}
+
+.pd-light {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(70, 0, 15, 0.4);
+  border-radius: 50%;
+}
+
+.pd-light-red {
+  background: #ff697b;
+}
+
+.pd-light-yellow {
+  background: #ffcf64;
+}
+
+.pd-light-green {
+  background: #71edb1;
+}
+
+.pd-brand {
+  text-align: center;
+  color: #fff;
+}
+
+.pd-brand>span,
+.pd-model {
+  color: #ffe4e8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.pd-brand h1 {
+  margin: 3px 0 0;
+  font-size: clamp(25px, 2.7vw, 37px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -1.4px;
+}
+
+.pd-model {
+  justify-self: end;
+}
+
+/* Moldura e display */
+
+.pd-display-frame {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(8px, 1.1vw, 15px);
+  border: 4px solid #711126;
+  border-radius: 21px;
+  background: linear-gradient(135deg, #38101d, #681b2b);
+  box-shadow:
+    inset 0 6px 14px rgba(0, 0, 0, 0.35),
+    0 2px 0 rgba(255, 255, 255, 0.14);
+}
+
+.pd-display {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: clamp(13px, 1.6vw, 22px);
+  border: 1px solid var(--screen-border);
+  border-radius: 11px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0,
+      var(--accent-soft),
+      transparent 72%),
+    var(--screen);
+  color: var(--screen-text);
+}
+
+/* Navegação do display */
+
+.pd-navigation {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--screen-border);
+}
+
+.pd-navigation button {
+  min-height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--screen-border);
+  border-radius: 9px;
+  background: var(--screen-alt);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+  transition:
+    background 150ms,
+    border-color 150ms,
+    color 150ms;
+}
+
+.pd-navigation button svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+}
+
+.pd-navigation button:hover {
+  border-color: var(--accent);
+  color: var(--screen-text);
+}
+
+.pd-navigation button.pd-navigation-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--screen-text);
+}
+
+.pd-navigation button.pd-navigation-active svg {
+  color: var(--accent);
+}
+
+/* Área de conteúdo */
+
+.pd-page-content {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--screen-border) transparent;
+}
+
+.pd-page-content>* {
+  min-width: 0;
+}
+
+.pd-page-home {
+  display: flex;
+  overflow: hidden;
+}
+
+/* Remove metadados repetidos dos módulos.
+   O nome principal continua visível em cada tela. */
+
+.pd-page-content .catalog-eyebrow,
+.pd-page-content .pk-trainers-header>div>.pk-trainers-eyebrow,
+.pd-page-content .pk-comparison-header>div>.pk-comparison-eyebrow {
+  display: none;
+}
+
+/* Tela inicial */
+
+.pd-home {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 70px);
+  padding: clamp(12px, 3vw, 45px);
+}
+
+.pd-home-intro {
+  min-width: 0;
+}
+
+.pd-eyebrow {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.pd-home-intro h2 {
+  max-width: 680px;
+  margin: 15px 0 18px;
+  font-size: clamp(32px, 4vw, 64px);
+  line-height: 1.1;
+  letter-spacing: -1.8px;
+  font-weight: 850;
+}
+
+.pd-home-intro h2 span {
+  color: var(--accent);
+}
+
+.pd-home-intro p {
+  max-width: 440px;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(13px, 1.2vw, 16px);
+  line-height: 1.7;
+}
+
+.pd-home-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(20px, 3vw, 48px);
+  margin-top: clamp(25px, 4vh, 48px);
+}
+
+.pd-home-summary>div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pd-home-summary strong {
+  color: var(--screen-text);
+  font-size: clamp(27px, 3vw, 42px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.pd-home-summary span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Atalhos na tela inicial */
+
+.pd-home-features {
+  min-width: 0;
+  display: grid;
+  gap: 13px;
+}
+
+.pd-feature {
+  width: 100%;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(14px, 1.7vw, 23px);
+  border: 1px solid var(--screen-border);
+  border-radius: 13px;
+  background: var(--screen-alt);
+  color: var(--screen-text);
+  text-align: left;
+  transition:
+    border-color 150ms,
+    transform 150ms;
+}
+
+.pd-feature:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.pd-feature-primary {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.pd-feature-icon {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--screen-border);
+  border-radius: 12px;
+  background: var(--screen);
+  color: var(--accent);
+}
+
+.pd-feature-icon svg {
+  width: 27px;
+  height: 27px;
+}
+
+.pd-feature-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.pd-feature-copy strong {
+  font-size: 17px;
+}
+
+.pd-feature-copy small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.pd-feature-arrow {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  color: var(--accent);
+}
+
+.pd-feature-arrow svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Rodapé físico */
+
+.pd-hardware-footer {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-inline: clamp(8px, 1.5vw, 20px);
+}
+
+.pd-speaker {
+  display: flex;
+  gap: 6px;
+}
+
+.pd-speaker span {
+  width: 5px;
+  height: 27px;
+  border-radius: 4px;
+  background: #711125;
+  box-shadow:
+    inset 1px 0 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Botões físicos */
+
+.pd-physical-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 13px;
+  margin-left: auto;
+}
+
+.pd-physical-button {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 3px solid #771126;
+  border-radius: 50%;
+  background:
+    linear-gradient(145deg,
+      #3d5268,
+      #192939);
+  color: #b9edff;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.16),
+    0 3px 0 #6c0920,
+    0 5px 10px rgba(38, 0, 10, 0.22);
+  transition:
+    transform 140ms,
+    box-shadow 140ms,
+    background 140ms;
+}
+
+.pd-physical-button svg {
+  width: 21px;
+  height: 21px;
+}
+
+.pd-physical-button:hover {
+  background:
+    linear-gradient(145deg,
+      #4c6882,
+      #263a51);
+  color: #fff;
+}
+
+.pd-physical-button:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.25),
+    0 1px 0 #6c0920;
+}
+
+.pd-theme-control {
+  color: #ffdd96;
+}
+
+/* Compactação vertical */
+
+@media (min-width: 901px) and (max-height: 750px) {
+  .pd-device {
+    padding: 10px 15px;
+    gap: 7px;
+  }
+
+  .pd-hardware-header {
+    min-height: 44px;
+  }
+
+  .pd-light-main {
+    width: 39px;
+    height: 39px;
+  }
+
+  .pd-brand h1 {
+    font-size: 26px;
+  }
+
+  .pd-display {
+    padding: 12px 16px;
+    gap: 9px;
+  }
+
+  .pd-navigation {
+    padding-bottom: 8px;
+  }
+
+  .pd-navigation button {
+    min-height: 33px;
+    padding: 6px 11px;
+  }
+
+  .pd-home {
+    padding: 12px 28px;
+  }
+
+  .pd-home-intro h2 {
+    margin: 9px 0;
+    font-size: clamp(30px, 3.3vw, 47px);
+  }
+
+  .pd-home-summary {
+    margin-top: 18px;
+  }
+
+  .pd-feature {
+    min-height: 75px;
+    padding: 12px 15px;
+  }
+
+  .pd-feature-icon {
+    width: 43px;
+    height: 43px;
+  }
+
+  .pd-hardware-footer {
+    min-height: 40px;
+  }
+
+  .pd-speaker span {
+    height: 19px;
+  }
+
+  .pd-physical-button {
+    width: 37px;
+    height: 37px;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .pd-environment {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .pd-device {
+    height: auto;
+    min-height: min(880px, calc(100dvh - 16px));
+  }
+
+  .pd-display-frame {
+    flex: 1 1 auto;
+  }
+
+  .pd-display {
+    min-height: 570px;
+  }
+
+  .pd-home {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 25px;
+  }
+
+  .pd-home-intro h2 {
+    max-width: 580px;
+    font-size: clamp(32px, 5vw, 46px);
+  }
+
+  .pd-home-features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .pd-feature {
+    min-height: 126px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .pd-feature-arrow {
+    display: none;
+  }
+}
+
+/* Celular */
+
+@media (max-width: 600px) {
+  .pd-environment {
+    padding: 6px;
+  }
+
+  .pd-device {
+    padding: 10px;
+    gap: 9px;
+    border-radius: 22px;
+  }
+
+  .pd-hardware-header {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  .pd-brand {
+    text-align: right;
+  }
+
+  .pd-brand>span,
+  .pd-model {
+    display: none;
+  }
+
+  .pd-light-main {
+    width: 39px;
+    height: 39px;
+  }
+
+  .pd-brand h1 {
+    font-size: 25px;
+  }
+
+  .pd-display-frame {
+    padding: 6px;
+  }
+
+  .pd-display {
+    min-height: 630px;
+    padding: 10px;
+    gap: 9px;
+  }
+
+  .pd-navigation {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding-bottom: 9px;
+  }
+
+  .pd-navigation button {
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+    padding: 7px 2px;
+    font-size: 9px;
+  }
+
+  .pd-navigation button svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .pd-home {
+    padding: 9px;
+    gap: 20px;
+    align-content: start;
+  }
+
+  .pd-home-intro h2 {
+    margin: 10px 0;
+    font-size: clamp(29px, 8vw, 38px);
+    letter-spacing: -1px;
+  }
+
+  .pd-home-summary {
+    margin-top: 16px;
+  }
+
+  .pd-home-features {
+    grid-template-columns: 1fr;
+  }
+
+  .pd-feature {
+    min-height: 75px;
+    flex-direction: row;
+    padding: 11px;
+  }
+
+  .pd-feature-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .pd-feature-copy strong {
+    font-size: 13px;
+  }
+
+  .pd-feature-copy small {
+    font-size: 10px;
+  }
+
+  .pd-feature-arrow {
+    display: grid;
+  }
+
+  .pd-hardware-footer {
+    min-height: 45px;
+  }
+
+  .pd-physical-controls {
+    gap: 9px;
+  }
+
+  .pd-physical-button {
+    width: 39px;
+    height: 39px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .pd-feature,
+  .pd-navigation button,
+  .pd-physical-button {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   RESPONSIVIDADE FINAL — TABLET E MOBILE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  /* Permite que a Pokédex cresça com o conteúdo. */
+  .pd-environment {
+    display: block;
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .pd-device {
+    width: 100%;
+    height: auto;
+    min-height: calc(100dvh - 16px);
+  }
+
+  .pd-display-frame {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .pd-display {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  /* Evita cortar conteúdo e criar duas áreas de rolagem. */
+  .pd-page-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .pd-page-home {
+    display: block;
+    overflow: visible;
+  }
+
+  .pd-home {
+    min-height: 0;
+  }
+
+  /* Componentes podem crescer verticalmente. */
+  .pokemon-catalog,
+  .pk-details,
+  .pk-trainers,
+  .pk-comparison {
+    min-height: 0;
+  }
+
+  .pk-trainers-layout {
+    min-height: 0;
+  }
+
+  .pk-trainers-team {
+    grid-auto-rows: minmax(135px, auto);
+  }
+}
+
+@media (max-width: 600px) {
+  .pd-environment {
+    padding: 6px;
+  }
+
+  .pd-device {
+    min-height: calc(100dvh - 12px);
+    padding: 10px;
+    border-radius: 22px;
+  }
+
+  .pd-device::before {
+    border-radius: 16px;
+  }
+
+  .pd-display-frame {
+    padding: 6px;
+    border-width: 3px;
+    border-radius: 14px;
+  }
+
+  .pd-display {
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  .pd-navigation {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pd-navigation button {
+    min-width: 0;
+    min-height: 43px;
+    padding: 5px 2px;
+  }
+
+  .pd-navigation button span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  /* A tela inicial segue o fluxo natural. */
+  .pd-home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px 4px;
+  }
+
+  .pd-home-features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pd-feature {
+    min-width: 0;
+  }
+
+  /* Filtros e cards do catálogo. */
+  .catalog-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .catalog-controls .catalog-search {
+    grid-column: 1 / -1;
+  }
+
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .catalog-pagination {
+    flex-wrap: wrap;
+  }
+
+  /* Os detalhes ficam em coluna única. */
+  .pk-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pk-details-artwork {
+    min-height: 180px;
+  }
+
+  .pk-details-artwork img {
+    max-width: 100%;
+    height: 175px;
+    min-height: 0;
+  }
+
+  /* Perfil acima da equipe de treinadores. */
+  .pk-trainers-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pk-trainers-profile {
+    min-height: 165px;
+  }
+
+  .pk-trainers-team {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(130px, auto);
+  }
+
+  .pk-trainers-team-panel,
+  .pk-trainers-sidebar {
+    padding: 11px;
+  }
+
+  /* Os seletores do comparador ocupam toda a largura. */
+  .pk-comparison-selectors {
+    grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
+  }
+
+  .pk-comparison-selectors label {
+    min-width: 0;
+  }
+
+  .pk-comparison-selectors select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .pk-comparison-identities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pk-comparison-pokemon-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pk-comparison-pokemon {
+    min-width: 0;
+  }
+
+  .pk-comparison-table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .pk-comparison-table th,
+  .pk-comparison-table td {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 380px) {
+  .pd-display {
+    padding: 7px;
+  }
+
+  .pd-navigation {
+    gap: 3px;
+  }
+
+  .pd-navigation button {
+    font-size: 8px;
+  }
+
+  .catalog-card {
+    padding: 7px;
+  }
+
+  .pk-comparison-header-tag {
+    padding: 5px;
+    font-size: 9px;
+  }
+
+  .pk-comparison-table th,
+  .pk-comparison-table td {
+    padding-inline: 4px;
+  }
+
+  .pk-comparison-stat-value strong {
+    font-size: 10px;
+  }
+}
+.pd-crud button, .pd-crud input, .pd-crud fieldset {
+  border: 1px solid var(--screen-border);
+  border-radius: 8px;
+  background: var(--screen-alt);
+  color: var(--screen-text);
+}
+
+.pd-crud button, .pd-crud input:not([type="checkbox"]) {
+  padding: 8px 12px;
+}
+
+.pd-crud button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.pd-crud-form {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.pd-crud-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+}
+
+.pd-crud-form label {
+  display: grid;
+  gap: 5px;
+}
+
+.pd-crud-form fieldset {
+  padding: 12px;
+}
+
+.pd-crud-form fieldset label {
+  display: flex;
+  align-items: center;
+}
+
+.pd-crud-grid input {
+  min-width: 0;
+}
+
+.pd-crud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

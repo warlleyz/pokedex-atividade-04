@@ -10,6 +10,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -48,7 +49,16 @@ public class PokemonService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "O número do Pokémon não pode ser alterado.");
         }
         Pokemon pokemon = toPokemon(id, input);
-        if (mongo.findAndReplace(byId(id), pokemon) == null) {
+        Update fields = new Update()
+                .set("name", pokemon.name())
+                .set("hp", pokemon.hp())
+                .set("attack", pokemon.attack())
+                .set("defense", pokemon.defense())
+                .set("specialAttack", pokemon.specialAttack())
+                .set("specialDefense", pokemon.specialDefense())
+                .set("speed", pokemon.speed())
+                .set("types", pokemon.types());
+        if (mongo.findAndModify(byId(id), fields, Pokemon.class) == null) {
             throw missing();
         }
         return pokemon;
